@@ -1,0 +1,319 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My Duka-list - 3 Products</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                line-height: 1.6;
+                color: #333;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                min-height: 100vh;
+                padding: 20px;
+            }
+
+            .container {
+                max-width: 800px;
+                margin: 0 auto;
+                background: white;
+                border-radius: 20px;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+                overflow: hidden;
+            }
+
+            .header {
+                background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+                color: white;
+                padding: 30px;
+                text-align: center;
+            }
+
+            .header h1 {
+                font-size: 2.5em;
+                margin-bottom: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .header p {
+                font-size: 1.1em;
+                opacity: 0.9;
+            }
+
+            .metadata {
+                background: #f8f9fa;
+                padding: 20px;
+                border-bottom: 1px solid #e9ecef;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .metadata-item {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 0.9em;
+                color: #666;
+            }
+
+            .products-section {
+                padding: 30px;
+            }
+
+            .section-title {
+                font-size: 1.5em;
+                color: #4CAF50;
+                margin-bottom: 20px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .products-grid {
+                display: grid;
+                gap: 20px;
+            }
+
+            .product-card {
+                background: #f8f9fa;
+                border: 1px solid #e9ecef;
+                border-radius: 12px;
+                padding: 20px;
+                transition: all 0.3s ease;
+                position: relative;
+            }
+
+            .product-card:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                border-color: #4CAF50;
+            }
+
+            .product-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                margin-bottom: 15px;
+                gap: 15px;
+            }
+
+            .product-title {
+                font-size: 1.2em;
+                font-weight: 600;
+                color: #2c3e50;
+                margin-bottom: 5px;
+                line-height: 1.3;
+            }
+
+            .product-link {
+                color: #4CAF50;
+                text-decoration: none;
+                font-size: 0.9em;
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                transition: color 0.3s ease;
+            }
+
+            .product-link:hover {
+                color: #45a049;
+                text-decoration: underline;
+            }
+
+            .product-meta {
+                display: flex;
+                gap: 15px;
+                flex-wrap: wrap;
+                margin-top: 10px;
+            }
+
+            .product-price {
+                background: #4CAF50;
+                color: white;
+                padding: 4px 12px;
+                border-radius: 20px;
+                font-weight: 600;
+                font-size: 0.9em;
+            }
+
+            .product-domain {
+                color: #666;
+                font-size: 0.9em;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+            }
+
+            .product-image {
+                width: 80px;
+                height: 80px;
+                object-fit: cover;
+                border-radius: 8px;
+                border: 2px solid #e9ecef;
+            }
+
+            .footer {
+                background: #2c3e50;
+                color: white;
+                text-align: center;
+                padding: 20px;
+                margin-top: 30px;
+            }
+
+            .footer p {
+                opacity: 0.8;
+                font-size: 0.9em;
+            }
+
+            .empty-state {
+                text-align: center;
+                padding: 40px;
+                color: #666;
+            }
+
+            .empty-state .icon {
+                font-size: 4em;
+                margin-bottom: 20px;
+                opacity: 0.5;
+            }
+
+            .badge {
+                background: #ff9800;
+                color: white;
+                padding: 2px 8px;
+                border-radius: 10px;
+                font-size: 0.8em;
+                margin-left: 10px;
+            }
+
+            @media (max-width: 768px) {
+                .container {
+                    margin: 10px;
+                    border-radius: 15px;
+                }
+                
+                .header {
+                    padding: 20px;
+                }
+                
+                .header h1 {
+                    font-size: 2em;
+                }
+                
+                .metadata {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+                
+                .product-header {
+                    flex-direction: column;
+                }
+                
+                .product-image {
+                    align-self: flex-start;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>🛍️ My Duka-list</h1>
+                <p>3 curated products</p>
+            </div>
+
+            <div class="metadata">
+                <div class="metadata-item">
+                    <span>📅</span>
+                    <span>Generated on: September 26, 2025</span>
+                </div>
+                <div class="metadata-item">
+                    <span>📦</span>
+                    <span>Total products: 3</span>
+                </div>
+                <div class="metadata-item">
+                    <span>👤</span>
+                    <span>Shared via Duka-list Extension</span>
+                </div>
+            </div>
+
+            <div class="products-section">
+                <h2 class="section-title">
+                    📋 Selected Products
+                    <span class="badge">3</span>
+                </h2>
+                <div class="products-grid">
+                    
+                        <div class="product-card">
+                            <div class="product-header">
+                                <div style="flex: 1;">
+                                    <div class="product-title">Tecno Spark 10 5G</div>
+                                    <a href="https://www.masoko.com/catalog/tecno-spark-10-5g-6-6-16gb-ram-256gb-rom-black-dual-sim-free-4000-airtime" class="product-link" target="_blank" rel="noopener">
+                                        🔗 View Product
+                                    </a>
+                                    <div class="product-meta">
+                                        
+                                        <span class="product-domain">🌐 www.masoko.com</span>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="product-card">
+                            <div class="product-header">
+                                <div style="flex: 1;">
+                                    <div class="product-title">Dell Latitude 5430 Intel i5-1245U 1.60GHz 16GB Ram Laptop {}/ | eBay</div>
+                                    <a href="https://www.ebay.com/itm/236349553645?itmprp=encpd%3AAQAKAAACwKOSuPqXHKbQCeaex7ESvf5p%2F1QgIlyAiS6KH%2BWN2KRGP6XozR3whyJ%2FX76dnX%2FJoH6TWDG2aHitBRaGDqqGbuhLAuTMMUc%2B%2F2f3SO0Flh7SDcXQuj3eH42e8RjO4ZlI6tV%2BLoatNo8dLT9SgglJqqLoz79kNANqQRIqrbKJIOJzJhqix3apiErHigCLcBUIBtQBvnx2%2Bo%2BbXwpsR9VqUn%2BCuebfIcAiusapeO8fycknHkgZImj6bR9IbwChOAvu7e9SH%2BL4VSZAZZCHrbPZuMpCSAA1CgiwfakiIKVYjNfVQUxVYNXW%2B5WWCwoM7aNN9pyNWA8E3UQ67kqF84a1RbUgUFbdJy49v6rR9ioGQxcOkPBdehClr1zKiZokJiHg2hX4x2h%2Bgxy37E35i3GEFK%2BgHH5Pfgzg2%2FSW%2FqIhTEeUEo8dabPw2YCVepmziLiNalDf5GkqU%2F4gJHgo0mDcMsPoXY8OxNmYY3fRVD%2F%2BJXIm5Vx6AXORYoxSuxQ5fTkFgcP0gnEuLNaTqpEEpZVM3niulmxydN4%2F5SNblsZ8DZcBaKjlo0%2FKVuKxVbrUjr5mg2l1n01CoC6QtrjFFyQa07xhu9Q%2BWLqrCJ9REsOmEP6PPHMtBlN4bU5PukT0OiPgcRWFM9n6ZTN7S4BeKDaa5OoxqMrKOeSyPdHGFZnMvtKB2FtHfUeUpHJG5LZwBtlrTVsmyahqMONkLiSr7D0dKY%2Bh65%2BK1pRI%2FB7Zf33pnHcsYfeT%2BTBkynpQk8VR%2BVig33v3y6kLUoz5TTF9hR%2FbOXt3jZJK%2FoZ24xtPP6iezPjydBYFm2BTMsZB5JvwLBz3j%2B%2FKfH6fGcCSK8C1EhzI5fo9dUYj0h2qAhDKInB4aRf0TZzO%2FhKhqAUE1L5zwYDoq2IWsGT5OOmwagl8GnWcW9MbTleJwdDSiwjWEzWdTLqE&itmmeta=wwHmKhYwY%2Fjx0DQwMUs2MzhOVDVaNVBCWDY0NEg2OVpKQldDTjQwMUs2MzhOU1gwOTZCV05DUFgzUzJNQkhHN7agDA%3D%3D" class="product-link" target="_blank" rel="noopener">
+                                        🔗 View Product
+                                    </a>
+                                    <div class="product-meta">
+                                        
+                                        <span class="product-domain">🌐 www.ebay.com</span>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="product-card">
+                            <div class="product-header">
+                                <div style="flex: 1;">
+                                    <div class="product-title">Tecno Spark 10 5G | Masoko</div>
+                                    <a href="https://www.masoko.com/catalog/tecno-spark-10-5g-6-6-16gb-ram-256gb-rom-black-dual-sim-free-4000-airtime" class="product-link" target="_blank" rel="noopener">
+                                        🔗 View Product
+                                    </a>
+                                    <div class="product-meta">
+                                        
+                                        <span class="product-domain">🌐 www.masoko.com</span>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>Generated with ❤️ using Duka-list Chrome Extension</p>
+                <p>Happy shopping! 🎉</p>
+            </div>
+        </div>
+    </body>
+    </html>
+  

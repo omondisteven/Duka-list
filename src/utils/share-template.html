@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Duka-list - Saved Products</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .metadata {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .metadata-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .products-section {
+            padding: 30px;
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            color: #4CAF50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .products-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .product-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: #4CAF50;
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            gap: 15px;
+        }
+
+        .product-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+            line-height: 1.3;
+        }
+
+        .product-link {
+            color: #4CAF50;
+            text-decoration: none;
+            font-size: 0.9em;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .product-link:hover {
+            color: #45a049;
+            text-decoration: underline;
+        }
+
+        .product-meta {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .product-price {
+            background: #4CAF50;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .product-domain {
+            color: #666;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .product-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .footer p {
+            opacity: 0.8;
+            font-size: 0.9em;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .empty-state .icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .badge {
+            background: #ff9800;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .metadata {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .product-header {
+                flex-direction: column;
+            }
+            
+            .product-image {
+                align-self: flex-start;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .product-link::after {
+                content: " (" attr(href) ")";
+                font-size: 0.8em;
+                opacity: 0.7;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛍️ My Duka-list</h1>
+            <p>Curated collection of favorite products</p>
+        </div>
+
+        <div class="metadata">
+            <div class="metadata-item">
+                <span>📅</span>
+                <span>Generated on: <span id="generation-date"></span></span>
+            </div>
+            <div class="metadata-item">
+                <span>📦</span>
+                <span>Total products: <span id="total-products"></span></span>
+            </div>
+            <div class="metadata-item">
+                <span>👤</span>
+                <span>Shared via Duka-list Extension</span>
+            </div>
+        </div>
+
+        <div class="products-section">
+            <h2 class="section-title">
+                📋 Selected Products
+                <span class="badge" id="selected-count"></span>
+            </h2>
+            
+            <div class="products-grid" id="products-container">
+                <!-- Products will be inserted here by JavaScript -->
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Generated with ❤️ using Duka-list Chrome Extension</p>
+            <p>Happy shopping! 🎉</p>
+        </div>
+    </div>
+
+    <script>
+        // Sample data - this will be replaced with actual bookmarks data
+        const bookmarks = [
+            {
+                name: "Krackles Tangy Tomato Potato Chips 30G",
+                url: "https://www.carrefour.ke/mafken/en/chips/krackles-snack-tangy-tomato-30g/p/34680",
+                domain: "carrefour.ke",
+                price: "KES 54.00",
+                imageUrl: ""
+            },
+            {
+                name: "iPhone 16 Pro Max 1TB - New",
+                url: "https://www.istreet.co.ke/product/iphone-16-pro-max-new/",
+                domain: "istreet.co.ke",
+                price: "KES 185,000",
+                imageUrl: ""
+            },
+            {
+                name: "Samsung Galaxy S24 Ultra 512GB",
+                url: "https://www.jumia.co.ke/samsung-galaxy-s24-ultra-512gb/",
+                domain: "jumia.co.ke",
+                price: "KES 162,499",
+                imageUrl: ""
+            }
+        ];
+
+        function renderProducts() {
+            const container = document.getElementById('products-container');
+            const totalProducts = document.getElementById('total-products');
+            const selectedCount = document.getElementById('selected-count');
+            const generationDate = document.getElementById('generation-date');
+
+            // Set metadata
+            totalProducts.textContent = bookmarks.length;
+            selectedCount.textContent = bookmarks.length;
+            generationDate.textContent = new Date().toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            if (bookmarks.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">📚</div>
+                        <h3>No products selected</h3>
+                        <p>The shared list is currently empty</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = bookmarks.map((product, index) => `
+                <div class="product-card">
+                    <div class="product-header">
+                        <div style="flex: 1;">
+                            <div class="product-title">${product.name}</div>
+                            <a href="${product.url}" class="product-link" target="_blank">
+                                🔗 View Product
+                            </a>
+                            <div class="product-meta">
+                                ${product.price ? `<span class="product-price">${product.price}</span>` : ''}
+                                <span class="product-domain">🌐 ${product.domain}</span>
+                            </div>
+                        </div>
+                        ${product.imageUrl ? `
+                            <img src="${product.imageUrl}" alt="${product.name}" class="product-image" 
+                                 onerror="this.style.display='none'">
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load products when page loads
+        document.addEventListener('DOMContentLoaded', renderProducts);
+
+        // Function to update with actual data (will be called by the extension)
+        window.updateBookmarks = function(newBookmarks) {
+            bookmarks.length = 0;
+            bookmarks.push(...newBookmarks);
+            renderProducts();
+        };
+    </script>
+</body>
+</html>
